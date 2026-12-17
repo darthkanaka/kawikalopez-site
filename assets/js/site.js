@@ -477,8 +477,9 @@ var Realtor = (function () {
   });
 
   // A signed-in realtor buys through the cart, where their price applies: the single-print
-  // payment link can't take their code, so it's hidden, and a note says why.
-  var agent = Realtor.read();
+  // payment link can't take their code, so it's hidden, and a note says why. Only on builds
+  // with the realtor program (data-realtors).
+  var agent = btn.hasAttribute("data-realtors") && Realtor.read();
   if (agent) {
     var buy = document.querySelector(".fine [data-buy]");
     if (buy) buy.parentNode.hidden = true;

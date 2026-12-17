@@ -89,7 +89,7 @@ google_ads: true
 
 # The privacy policy's effective date, shown at the top of /privacy. Change it whenever the
 # policy's wording changes.
-privacy_updated: November 3, 2026
+privacy_updated: December 16, 2026
 terms_updated: November 3, 2026
 
 # Flags that change links while pages are still being built.
@@ -113,11 +113,12 @@ nav:
 # Realtor program (plan: vault projects/realtor-gift-program.md). Hawaiʻi agents sign up at /realtors
 # with a brokerage email and get 15% off every print, locked to that email at checkout. Accounts
 # live in the Veex Supabase project (kl_ tables); the kl-realtor Edge Function creates each
-# realtor's Stripe customer and code. live: false keeps the page, menu item and privacy wording
-# out of the production build until email sending and the live Stripe key are set up; staging
-# builds always include them.
+# realtor's Stripe customer and code. live: false keeps the page, menu item, cart lines, print page
+# note and privacy wording out of the production build; staging builds always include them.
+# Retired 2026-12-16 (Kawika; nobody had signed up): live is false, and /realtors and
+# /realtors/verify forward to the realtor closing gifts post (data/redirects.yml).
 realtors:
-  live: true
+  live: false
   supabase_url: https://pnipcitilwmhmfjulpmd.supabase.co
   publishable_key: "sb_publishable_dTTzh4YIes8wAWqNMlBDkw_Gr6Kx6i5"
   function: kl-realtor

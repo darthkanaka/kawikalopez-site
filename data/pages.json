@@ -786,22 +786,6 @@
   "indexable": false
  },
  {
-  "path": "realtors",
-  "file": "realtors.html",
-  "type": "page",
-  "title": "Closing Gifts for Hawaiʻi Realtors | Kawika Lopez",
-  "description": "Hawaiʻi realtors get 15% off every Kawika Lopez print for their clients. A closing gift of their new neighborhood, made here on Oʻahu.",
-  "indexable": true
- },
- {
-  "path": "realtors/verify",
-  "file": "realtors/verify.html",
-  "type": "page",
-  "title": "Sign in | Kawika Lopez Photography",
-  "description": "Finish signing in to your realtor account.",
-  "indexable": false
- },
- {
   "path": "hawaii-prints/diamond-head",
   "file": "hawaii-prints/diamond-head.html",
   "type": "place",
@@ -913,7 +897,7 @@
   "file": "blog/realtor-closing-gifts.html",
   "type": "post",
   "title": "Realtor Closing Gift Ideas in Hawaiʻi | Kawika Lopez",
-  "description": "A print of their new neighborhood is a closing gift buyers keep. What to spend, how to time it, and 15% off every print for Hawaiʻi realtors.",
+  "description": "A print of their new neighborhood is a closing gift buyers keep. What to spend, which part of the island to pick, and how to time it.",
   "indexable": true,
   "images": [
    "assets/img/prints/043-1500.jpg"

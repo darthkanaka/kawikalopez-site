@@ -17,3 +17,8 @@
 - {from: blog, to: blog/}
 - {from: architectureandrealestate, to: "https://www.elevatemediahi.com/"}
 - {from: engagementsandweddings, to: "https://www.elevatemediahi.com/"}
+
+# The realtor program, retired 2026-12-16. Old links (the Instagram stories) land on the post.
+# Staging still builds the real pages, so these only render in production.
+- {from: realtors, to: blog/realtor-closing-gifts}
+- {from: realtors/verify, to: blog/realtor-closing-gifts}

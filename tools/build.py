@@ -546,6 +546,7 @@ class Builder:
         # realtors.live is true, after email sending and the live Stripe key are set up.
         self.realtors = self.site.get("realtors") or {}
         self.realtors_on = bool(self.realtors) and (bool(self.realtors.get("live")) or not self.production)
+        self.env.globals["realtors_on"] = self.realtors_on   # cart lines and the print page note
         if self.realtors_on:
             self.available.add("realtors")
         # The /links page for the Instagram bio (data/links.yml).
@@ -1184,7 +1185,10 @@ class Builder:
 
     def redirects(self):
         made, skipped = [], []
+        built = {pg["path"] for pg in self.pages}
         for r in load_yaml("redirects.yml", []):
+            if r["from"] in built:
+                continue   # a real page has that path in this build (staging still has /realtors)
             target = r["to"]
             external = target.startswith("http")
             if not external and target not in self.available:

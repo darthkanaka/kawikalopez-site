@@ -2,7 +2,7 @@
 # Added 2026-11-10 instead of a Linktree, so the clicks stay on the site and in GA4.
 #
 # Links show in this order. href is a site path and the link only shows when that page is in the
-# build (so the realtor link follows realtors.live). Each link has a print (a urlId from
+# build (so a link waits for its page). Each link has a print (a urlId from
 # data/products.json) or an img (a site image with its width and height) as its thumbnail.
 # until: the link hides itself in the browser after that day (site.js data-deadline), since the
 # site isn't rebuilt every day.
@@ -17,9 +17,9 @@ links:
     line: "Cookies and a matted print of Oʻahu for your team and clients. Order by December 15."
     img: {src: "assets/img/bakers-heart/collection-320.jpg", w: 320, h: 213}
     until: "2026-12-15"
-  - href: "realtors"
-    title: "Closing gifts for realtors"
-    line: "Hawaiʻi realtors get 15% off every print for their clients."
+  - href: "blog/realtor-closing-gifts"
+    title: "Closing gift ideas for realtors"
+    line: "A print of their new neighborhood, the closing gift your buyers keep."
     print: "kaaawasunrise"
   - href: "store/"
     title: "Shop prints"

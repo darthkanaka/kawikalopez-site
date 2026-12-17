@@ -84,7 +84,7 @@
           <li>Free pickup on Oʻahu{% if days_on %}, ready in {{ pickup_days[0] }} to {{ pickup_days[1] }} business days{% endif %}</li>
         </ul>
         {% if default_variant.link and cart %}
-        <button type="button" class="btn btn-buy js-only" data-add data-id="{{ default_variant.id }}" data-cart-url="{{ url('cart') }}">Add to cart</button>
+        <button type="button" class="btn btn-buy js-only" data-add data-id="{{ default_variant.id }}" data-cart-url="{{ url('cart') }}"{% if realtors_on %} data-realtors{% endif %}>Add to cart</button>
         <p class="added" data-added role="status" aria-live="polite"></p>
         {% if site.product_copy.returns_confirmed %}<p class="returns">{{ site.product_copy.returns }} <a href="{{ url('terms') }}">Terms of sale</a></p>{% endif %}
         <p class="fine">Buying more than one print? One shipping charge covers the whole order. <a data-buy href="{{ default_variant.link }}">Or buy just this print now</a>.{% if links_mode == 'test' %} <strong>Staging test checkout:</strong> use card 4242 4242 4242 4242, any future date and any CVC.{% endif %}</p>
