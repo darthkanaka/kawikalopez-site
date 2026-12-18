@@ -14,6 +14,7 @@
         <li><a href="{{ url('vertical-prints') }}">Vertical</a></li>
         <li><a href="{{ url('landscape-1') }}">Landscape</a></li>
         <li><a href="{{ url('fine-art') }}">Fine art</a></li>
+        {% if orders %}<li><a href="{{ url('orders') }}">Your orders</a></li>{% endif %}
       </ul>
     </nav>
     <div class="footer-nav">

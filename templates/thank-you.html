@@ -7,6 +7,7 @@
   <div class="prose">
     <p>Stripe will email your receipt. Your print is made to order here on Oʻahu, usually in {{ site.printer.turnaround }}.</p>
     <p>If you chose pickup, Kawika will email you to set a time. If you chose shipping, he'll let you know when it's on the way.</p>
+    {% if orders %}<p>You can check on your order any time at <a href="{{ url('orders') }}">kawikalopez.com/orders</a>.</p>{% endif %}
     <p>Questions about your order? Reply to the receipt, or write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
   </div>
   <p class="actions"><a class="btn" href="{{ url('store/') }}">Keep browsing</a></p>

@@ -31,6 +31,7 @@
 {% endif %}
 <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
 <script>document.documentElement.className += " js";</script>
+{% block head %}{% endblock %}
 <script type="application/ld+json">{{ jsonld }}</script>
 {% if production and site.ga4 %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4 }}"></script>

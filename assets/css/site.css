@@ -21,6 +21,8 @@
    18 About, contact, thanks
    19 Places and posts
    21 Gifts
+   22 Realtors
+   23 Orders
 */
 
 /* 01 Tokens ---------------------------------------------------------------- */
@@ -140,8 +142,8 @@ p { margin: 0 0 1em; }
 .brand:hover .logo { opacity: 0.75; }
 .nav-list { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 0.9375rem; }
 .brand { margin-right: auto; }
-.cart-link { font-size: 0.9375rem; text-decoration: none; white-space: nowrap; }
-.cart-link:hover, .cart-link[aria-current="page"] { text-decoration: underline; }
+.cart-link, .orders-link { font-size: 0.9375rem; text-decoration: none; white-space: nowrap; }
+.cart-link:hover, .cart-link[aria-current="page"], .orders-link:hover, .orders-link[aria-current="page"] { text-decoration: underline; }
 .nav-list a, .menu-list a { text-decoration: none; }
 .nav-list a:hover, .nav-list a[aria-current="page"] { text-decoration: underline; }
 .menu { display: none; position: relative; }
@@ -348,6 +350,26 @@ p { margin: 0 0 1em; }
   .nav { display: none; }
   .menu { display: block; }
   .brand .logo-horizontal { height: 44px; }
+}
+/* With Orders beside Cart, the menu takes over from the nav a little sooner, so the nav never
+   wraps, and the header tightens on phones so the logo keeps its size. Under 360 px the menu shows
+   its icon only; the word Menu stays for screen readers. */
+@media (max-width: 959px) {
+  .has-orders .nav { display: none; }
+  .has-orders .menu { display: block; }
+  .has-orders .menu summary { white-space: nowrap; }
+}
+@media (max-width: 519px) {
+  .has-orders { gap: 16px; }
+  .has-orders .menu summary { padding-left: 4px; }
+}
+@media (max-width: 389px) {
+  .has-orders { gap: 12px; }
+  .has-orders .cart-link, .has-orders .orders-link, .has-orders .menu summary { font-size: 0.875rem; }
+}
+@media (max-width: 359px) {
+  .has-orders .menu-label { font-size: 0; }
+  .has-orders .menu-label::after { margin-left: 0; }
 }
 @media (max-width: 639px) {
   .jgrid { gap: 32px; }
@@ -689,3 +711,26 @@ html:not(.js) .js-only { display: none; }
 @media (max-width: 760px) {
   .rt-grid { grid-template-columns: 1fr; }
 }
+
+/* 23 Orders ------------------------------------------------------------------ */
+/* /orders shows one state at a time (ask, link sent, loading, the list); site.js block 11 picks
+   it. Without JavaScript the email box shows with a note to write in instead. */
+.orders { max-width: 760px; }
+.orders [data-state][hidden] { display: none; }
+.orders .form { margin-top: 28px; }
+.orders-note { margin: 16px 0 0; padding: 12px 16px; background: var(--paper-2); font-size: 0.9375rem; max-width: 38em; }
+.orders-note:empty { display: none; }
+.orders-list { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.order { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.order-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.order-date { font-size: var(--step-2); margin: 0; }
+.order-status { margin: 0; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--ink-2); white-space: nowrap; }
+.order-status[data-status="shipped"], .order-status[data-status="ready-for-pickup"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.order-track { margin: 12px 0 0; }
+.order-tn { display: block; margin-top: 2px; color: var(--ink-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.order-lines { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.order-print { display: block; font-family: var(--serif); font-size: 1.375rem; line-height: 1.15; }
+.order-meta { display: block; margin-top: 2px; color: var(--ink-2); font-size: 0.9375rem; }
+.order-facts { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 18px 0 0; font-size: 0.9375rem; }
+.order-facts dt { color: var(--ink-2); font-size: 0.8125rem; }
+.order-facts dd { margin: 2px 0 0; font-variant-numeric: tabular-nums; }
