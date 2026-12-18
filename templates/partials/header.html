@@ -1,5 +1,5 @@
 <header class="site-header">
-  <div class="wrap header-row">
+  <div class="wrap header-row{% if orders %} has-orders{% endif %}">
     <a class="brand" href="{{ url('') }}">
       <img class="logo logo-horizontal" src="{{ asset('assets/img/site/logo-horizontal.svg') }}" width="4092" height="995" alt="Kawika Lopez Photography">
     </a>
@@ -10,6 +10,9 @@
         {% endfor %}
       </ul>
     </nav>
+    {% if orders %}
+    <a class="orders-link" href="{{ url('orders') }}"{% if path == 'orders' %} aria-current="page"{% endif %}>Orders</a>
+    {% endif %}
     {% if cart %}
     <a class="cart-link" href="{{ url('cart') }}"{% if path == 'cart' %} aria-current="page"{% endif %}>Cart <span data-cart-count></span></a>
     {% endif %}

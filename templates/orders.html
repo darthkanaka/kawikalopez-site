@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block head %}
+<script>
+/* The emailed link's token moves out of the address bar before analytics loads, so it never lands
+   in analytics or in a later page's referrer. site.js block 11 reads it back. */
+(function () {
+  var m = /[?&]t=([a-f0-9]{64})/.exec(location.search);
+  if (!m) return;
+  window.KL_ORDERS_TOKEN = m[1];
+  try { sessionStorage.setItem("kl-orders-token", m[1]); } catch (e) { /* private window */ }
+  history.replaceState(null, "", location.pathname);
+})();
+</script>
+{% endblock %}
+{% block main %}
+<section class="wrap page-head orders" data-orders data-endpoint="{{ orders.endpoint }}" data-mode="{{ orders.mode }}">
+  <h1>Your orders</h1>
+
+  <div data-state="ask">
+    <p class="lede">Type the email you used at checkout and we'll send you a link to your orders, with the status and tracking for each one. No account or password needed.</p>
+    <p class="orders-note" data-note role="status" aria-live="polite"></p>
+    <form class="form" data-orders-form novalidate>
+      <div class="field">
+        <label for="o-email">Email</label>
+        <input id="o-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <button class="btn" type="submit">Send my link</button>
+      <p class="form-status" data-status role="status" aria-live="polite"></p>
+    </form>
+    <noscript><p>Looking up your orders needs JavaScript. You can also write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> and we'll let you know where your order is.</p></noscript>
+  </div>
+
+  <div data-state="sent" hidden>
+    <p class="lede">If you've ordered with that email, a link is on its way. It works for 24 hours.</p>
+    <p class="fine">Don't see it in a few minutes? Check your spam folder, or write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+    <p class="actions"><button type="button" class="btn btn-quiet" data-again>Use a different email</button></p>
+  </div>
+
+  <div data-state="loading" hidden>
+    <p class="lede" role="status">Getting your orders...</p>
+  </div>
+
+  <div data-state="list" hidden>
+    <p class="lede" data-count></p>
+    <ol class="orders-list" data-list></ol>
+    <p class="fine">This link works for 24 hours from when we sent it. After that, ask for a new one on this page. Questions about an order? Write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> or reply to your receipt.</p>
+  </div>
+</section>
+{% endblock %}

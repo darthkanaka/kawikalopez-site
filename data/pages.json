@@ -770,6 +770,14 @@
   "indexable": false
  },
  {
+  "path": "orders",
+  "file": "orders.html",
+  "type": "orders",
+  "title": "Your orders | Kawika Lopez Photography",
+  "description": "See your print orders from kawikalopez.com, with status and tracking, from a link sent to your email.",
+  "indexable": false
+ },
+ {
   "path": "links",
   "file": "links.html",
   "type": "page",

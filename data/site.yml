@@ -28,6 +28,12 @@ checkout:
     live: "pk_live_51UK13aI80HaheYEoxxLBjgrL5eurxPcVnI5RksLgOJqTObmzSthWdp2uu44ZJDQO1HDBCk037gpaj2jutvQMnehn00z5vCartN"
   endpoint: "https://script.google.com/macros/s/AKfycbw4arRA_I0_ip7RWt1Z2gxWNIVM3bFf9J5lgzMrnfqJQzk5hgyhdAVNrna41dx8FewM/exec"
 
+# Order lookup, a Google Apps Script web app (gas/orders.gs). Empty until deployed; while it is empty
+# there is no /orders page and no Orders link in the header, footer or thank-you page. When it's
+# set, the privacy page gains the order lookup lines, so set privacy_updated to that day too.
+orders:
+  endpoint: "https://script.google.com/macros/s/AKfycbwwlQvDvc5d-ah2lqSQ3YMhLY8Qp8IbK3W3oWWF_E_avLDGbk1p5rdWU5z1xgt-rQG-/exec"
+
 # Order promises used by the terms page. ship_within_days is a commitment under the FTC mail order
 # rule: the order ships (or is ready for pickup) within this many business days, or the buyer gets
 # a delay notice with the option to cancel. Keep it above the lab's worst case.

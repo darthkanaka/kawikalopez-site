@@ -12,6 +12,8 @@
    07 Cart page and checkout
    08 Analytics events (GA4, production only)
    09 Gift pages: hometown picker and order-by dates
+   10 Realtors: sign up, sign in and the account
+   11 Order lookup
 */
 
 /* 01 Shared ---------------------------------------------------------------- */
@@ -951,4 +953,172 @@ var Realtor = (function () {
       });
     });
   }
+})();
+
+/* 11 Order lookup -------------------------------------------------------------- */
+/* /orders (templates/orders.html, gas/orders.gs). Without a link it's one email box. The service
+   emails a link if that email has orders, and the page says the same thing either way. With a
+   link (the page head moves its token out of the address bar), it lists that email's orders,
+   newest first. Everything the service sends goes in as text, never as HTML. */
+(function () {
+  "use strict";
+  var page = document.querySelector("[data-orders]");
+  if (!page) return;
+  var endpoint = page.getAttribute("data-endpoint"), mode = page.getAttribute("data-mode");
+  var states = page.querySelectorAll("[data-state]");
+  var form = page.querySelector("[data-orders-form]");
+  var input = form.elements.email;
+  var status = form.querySelector("[data-status]");
+  var note = page.querySelector("[data-note]");
+  var KEY = "kl-orders-token";
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var MATERIALS = { metal: "Metal", canvas: "Canvas", matted: "Matted print" };
+  var SINCE = { "ready-for-pickup": "Ready for pickup since ", "picked-up": "Picked up ", refunded: "Refunded " };
+  var TRY_LATER = "We couldn't load your orders just now. Please try again in a few minutes.";
+
+  function show(name) {
+    [].forEach.call(states, function (el) { el.hidden = el.getAttribute("data-state") !== name; });
+  }
+  function post(body) {
+    return fetch(endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body) }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function day(iso, withYear) {
+    var d = new Date(String(iso) + "T12:00:00");
+    if (isNaN(d.getTime())) return "";
+    var o = { month: "long", day: "numeric" };
+    if (withYear) o.year = "numeric";
+    return d.toLocaleDateString("en-US", o);
+  }
+  function money(cents) {
+    var n = (Number(cents) || 0) / 100;
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  }
+  function forget() {
+    try { sessionStorage.removeItem(KEY); } catch (e) { /* private window */ }
+  }
+
+  function order(o) {
+    var li = el("li", "order");
+    var top = el("div", "order-top");
+    top.appendChild(el("h2", "order-date", day(o.date, true)));
+    var badge = el("p", "order-status", o.label);
+    badge.setAttribute("data-status", o.status);
+    top.appendChild(badge);
+    li.appendChild(top);
+
+    var when = o.status_date ? day(o.status_date) : "";
+    if (o.status === "shipped") {
+      var track = el("p", "order-track", "Shipped" + (when ? " " + when : "") + (o.carrier ? " with " + o.carrier : "") + ". ");
+      if (o.tracking_url && /^https:\/\//.test(o.tracking_url)) {
+        var a = el("a", null, "Track your package");
+        a.href = o.tracking_url;
+        a.rel = "noopener";
+        track.appendChild(a);
+      }
+      if (o.tracking) track.appendChild(el("span", "order-tn", "Tracking number " + o.tracking));
+      li.appendChild(track);
+    } else if (SINCE[o.status] && when) {
+      li.appendChild(el("p", "order-track", SINCE[o.status] + when + "."));
+    }
+
+    var lines = el("ul", "order-lines");
+    (o.lines || []).forEach(function (l) {
+      var item = el("li");
+      item.appendChild(el("span", "order-print", l.name));
+      item.appendChild(el("span", "order-meta",
+        [l.size, MATERIALS[l.material] || l.material, "Qty " + l.qty].filter(Boolean).join(" · ")));
+      lines.appendChild(item);
+    });
+    li.appendChild(lines);
+
+    var facts = el("dl", "order-facts");
+    var fact = function (k, v) {
+      if (!v) return;
+      var d = el("div");
+      d.appendChild(el("dt", null, k));
+      d.appendChild(el("dd", null, v));
+      facts.appendChild(d);
+    };
+    fact("Total", money(o.total));
+    fact("Delivery", o.delivery);
+    if (o.ship_to) {
+      var pickup = /pickup/i.test(o.delivery || "");
+      fact(pickup ? "Pickup for" : "Ship to", pickup ? o.ship_to.name : [o.ship_to.name, o.ship_to.city].filter(Boolean).join(", "));
+    }
+    li.appendChild(facts);
+    return li;
+  }
+
+  function load(token) {
+    show("loading");
+    post({ action: "orders", token: token }).then(function (r) {
+      if (r && r.orders) {
+        var list = page.querySelector("[data-list]");
+        list.textContent = "";
+        r.orders.forEach(function (o) { list.appendChild(order(o)); });
+        page.querySelector("[data-count]").textContent = !r.orders.length ? "We couldn't find any print orders for this email."
+          : r.orders.length === 1 ? "Here's your order." : "Here are your " + r.orders.length + " orders, newest first.";
+        show("list");
+        return;
+      }
+      if (r && r.error === "expired") {
+        forget();
+        note.textContent = "That link has expired. Links work for 24 hours, so type your email for a new one.";
+      } else {
+        note.textContent = (r && r.error) || TRY_LATER;
+      }
+      show("ask");
+    }, function () {
+      note.textContent = TRY_LATER;
+      show("ask");
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = input.value.trim();
+    status.classList.remove("is-error");
+    if (!EMAIL.test(email)) {
+      status.classList.add("is-error");
+      status.textContent = "Please type the email you used at checkout.";
+      input.setAttribute("aria-invalid", "true");
+      input.focus();
+      return;
+    }
+    input.removeAttribute("aria-invalid");
+    var btn = form.querySelector("button");
+    btn.disabled = true;
+    status.textContent = "Sending...";
+    post({ action: "link", mode: mode, email: email }).then(function (r) {
+      if (r && r.error) throw { user: r.error };
+      status.textContent = "";
+      note.textContent = "";
+      show("sent");
+    }).catch(function (err) {
+      status.classList.add("is-error");
+      status.textContent = (err && err.user) || "That didn't go through. Please try again in a minute.";
+    }).then(function () { btn.disabled = false; });
+  });
+  page.querySelector("[data-again]").addEventListener("click", function () {
+    form.reset();
+    show("ask");
+    input.focus();
+  });
+
+  var token = window.KL_ORDERS_TOKEN || null;
+  if (!token) {
+    try { token = sessionStorage.getItem(KEY); } catch (e) { token = null; }
+  }
+  if (token && /^[a-f0-9]{64}$/.test(token)) load(token);
+  else show("ask");
 })();

@@ -48,6 +48,12 @@ Every print and size has a Stripe payment link (`tools/stripe_catalog.py`), quan
 
 The shipping math (`shipQuote`) is the same code in `assets/js/site.js` and `gas/checkout.gs`. `cd tools && node test_shipping.mjs` checks the two match and reproduce the lab's quotes. `tools/checkout_dev.mjs` runs the script locally against the Stripe sandbox for an end to end test (steps in the file); rebuild without `KL_CHECKOUT_ENDPOINT` afterwards and delete the leftover `cart.html` and `assets/data/`.
 
+## Order lookup
+
+Buyers see their orders at /orders without an account. They type their checkout email, and if that email has orders, `gas/orders.gs` (its own Apps Script web app, so the cart's script can't break) emails them a link through Resend that works for 24 hours. The answer on the page is the same either way. The link lists every paid print order for that email, newest first, with status and tracking. Orders are Stripe Checkout Sessions from the cart and from payment links, with gift boxes left out. Statuses live in each session's metadata and are set with `python3 tools/orders.py` (`list`, `find`, `shipped --carrier usps --tracking N --email`, `ready-for-pickup`, `picked-up`, `refunded`, `received`; test mode unless `--mode live`). The page, the header and footer links and the thank-you line appear only once the script is deployed and its `/exec` URL is in `data/site.yml` as `orders.endpoint`. Deploy steps are at the top of the script.
+
+`node tools/orders_dev.mjs --check` tests the script against the Stripe sandbox with Resend faked. Without `--check` it serves the lookup on :8783 for a build made with `KL_ORDERS_ENDPOINT=http://localhost:8783/`; rebuild without it afterwards and delete the leftover `orders.html`.
+
 ## Logo
 
 `tools/logo.py` traces Kawika's logo from the old site's PNG into `assets/img/site/logo.svg` (the stacked original, used in the footer and as a sign-off) and `logo-horizontal.svg` (signature beside the wordmark, used in the header), plus PNGs of the lockup for share images. Rerun it with `uv run tools/logo.py` only if the source art changes, then `python3 tools/images.py --force` to redo the share images.

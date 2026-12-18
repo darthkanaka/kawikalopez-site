@@ -488,6 +488,11 @@ class Builder:
         # KL_CHECKOUT_ENDPOINT overrides site.yml for local testing (tools/checkout_dev.mjs).
         endpoint = os.environ.get("KL_CHECKOUT_ENDPOINT") or (self.site.get("checkout") or {}).get("endpoint") or ""
         self.cart = {"endpoint": endpoint, "mode": self.links_mode} if endpoint and self.links_mode else None
+        # Order lookup. It's on once its service (gas/orders.gs) is deployed and the /exec URL is in
+        # data/site.yml as orders.endpoint. Until then there is no /orders page and no link to it.
+        # KL_ORDERS_ENDPOINT overrides site.yml for local testing (tools/orders_dev.mjs).
+        oe = os.environ.get("KL_ORDERS_ENDPOINT") or (self.site.get("orders") or {}).get("endpoint") or ""
+        self.orders = {"endpoint": oe, "mode": "live" if production else "test"} if oe else None
         self.lastmod = load_json("lastmod.json", {}) or {}
         self.pages = []            # every page rendered: {path, file, type, title, indexable}
         self.changed = []
@@ -496,7 +501,7 @@ class Builder:
                                trim_blocks=True, lstrip_blocks=True, undefined=StrictUndefined)
         self.env.globals.update(links_mode=self.links_mode, picture=picture, pic_site=pic_site, url=url, asset=asset, preload_img=preload_img,
                                 money=lambda n: f"${n:,}", site=self.site, production=production,
-                                cart=self.cart)
+                                cart=self.cart, orders=self.orders)
         self.env.filters["longdate"] = lambda d: (dt.date.fromisoformat(str(d)[:10]).strftime("%B %-d, %Y") if d else "")
         self.env.filters["json"] = lambda o: Markup(html.escape(json.dumps(o, ensure_ascii=False, separators=(",", ":")), quote=True))
         # Place pages and posts from content/ (synced from the vault). Drafts render on staging
@@ -532,6 +537,8 @@ class Builder:
             self.available.add("blog/")
         if self.cart:
             self.available.add("cart")
+        if self.orders:
+            self.available.add("orders")
         # Gift pages (data/gifts.yml): the /gifts hub and one page per gift.
         self.gifts = load_yaml("gifts.yml", {}) or {}
         if self.gifts.get("hub"):
@@ -880,6 +887,15 @@ class Builder:
     def thankyou_page(self):
         self.emit("thank-you.html", "thank-you.html", "thank-you", "page", "Thank you | Kawika Lopez Photography",
                   "Your order is in. What happens next.", indexable=False)
+
+    def orders_page(self):
+        """/orders: a buyer types their checkout email and gets a link to their orders, and the link
+        opens here (gas/orders.gs). Kept out of search, the sitemap and the merchant feed."""
+        if not self.orders:
+            return
+        self.emit("orders.html", "orders.html", "orders", "orders", "Your orders | Kawika Lopez Photography",
+                  "See your print orders from kawikalopez.com, with status and tracking, from a link sent to your email.",
+                  indexable=False)
 
     def links_page(self):
         """/links, the one link in the Instagram bio. A link shows only when its page is in this build."""
@@ -1295,6 +1311,7 @@ class Builder:
         self.privacy_page()
         self.terms_page()
         self.thankyou_page()
+        self.orders_page()
         self.links_page()
         self.cart_page()
         self.realtors_page()

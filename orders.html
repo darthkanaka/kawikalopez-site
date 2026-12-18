@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your orders | Kawika Lopez Photography</title>
+<meta name="description" content="See your print orders from kawikalopez.com, with status and tracking, from a link sent to your email.">
+<link rel="canonical" href="https://kawikalopez.com/orders">
+<!-- TODO-LAUNCH: remove this line at cutover --> <meta name="robots" content="noindex, nofollow">
+<meta property="og:site_name" content="Kawika Lopez Photography">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your orders | Kawika Lopez Photography">
+<meta property="og:description" content="See your print orders from kawikalopez.com, with status and tracking, from a link sent to your email.">
+<meta property="og:url" content="https://kawikalopez.com/orders">
+<meta property="og:image" content="https://kawikalopez.com/assets/img/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kawika Lopez Photography">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ed">
+<link rel="icon" href="assets/img/site/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/site/favicon-180.png">
+<link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=ee0ca0d6">
+<script>document.documentElement.className += " js";</script>
+<script>
+/* The emailed link's token moves out of the address bar before analytics loads, so it never lands
+   in analytics or in a later page's referrer. site.js block 11 reads it back. */
+(function () {
+  var m = /[?&]t=([a-f0-9]{64})/.exec(location.search);
+  if (!m) return;
+  window.KL_ORDERS_TOKEN = m[1];
+  try { sessionStorage.setItem("kl-orders-token", m[1]); } catch (e) { /* private window */ }
+  history.replaceState(null, "", location.pathname);
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kawikalopez.com/#org","name":"Kawika Lopez Photography","legalName":"Veex Photo LLC","url":"https://kawikalopez.com/","logo":"https://kawikalopez.com/assets/img/site/logo-512.png","founder":{"@id":"https://kawikalopez.com/#kawika"},"sameAs":["https://www.facebook.com/kawikalopezphotography/","https://fstoppers.com/u/kawika"]},{"@type":"Person","@id":"https://kawikalopez.com/#kawika","name":"Kawika Lopez","jobTitle":"Landscape and aerial photographer","image":"https://kawikalopez.com/assets/img/site/portrait-960.jpg","url":"https://kawikalopez.com/about","address":{"@type":"PostalAddress","addressLocality":"Honolulu","addressRegion":"HI","addressCountry":"US"},"sameAs":["https://www.facebook.com/kawikalopezphotography/","https://fstoppers.com/u/kawika"]},{"@type":"WebSite","@id":"https://kawikalopez.com/#site","name":"Kawika Lopez Photography","url":"https://kawikalopez.com/","publisher":{"@id":"https://kawikalopez.com/#org"},"inLanguage":"en-US"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLYRYDKNHR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SLYRYDKNHR");</script>
+</head>
+<body class="t-orders">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row has-orders">
+    <a class="brand" href="./">
+      <img class="logo logo-horizontal" src="assets/img/site/logo-horizontal.svg?v=85965cd3" width="4092" height="995" alt="Kawika Lopez Photography">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="store/">Prints</a></li>
+        <li><a href="gifts/">Gifts</a></li>
+        <li><a href="prints">Sizes and pricing</a></li>
+        <li><a href="hawaii-prints/">Places</a></li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="orders-link" href="orders" aria-current="page">Orders</a>
+    <a class="cart-link" href="cart">Cart <span data-cart-count></span></a>
+    <details class="menu">
+      <summary><span class="menu-label">Menu</span></summary>
+      <ul class="menu-list">
+        <li><a href="store/">Prints</a></li>
+        <li><a href="gifts/">Gifts</a></li>
+        <li><a href="prints">Sizes and pricing</a></li>
+        <li><a href="hawaii-prints/">Places</a></li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+      </ul>
+    </details>
+  </div>
+</header><main id="main">
+<section class="wrap page-head orders" data-orders data-endpoint="https://script.google.com/macros/s/AKfycbwwlQvDvc5d-ah2lqSQ3YMhLY8Qp8IbK3W3oWWF_E_avLDGbk1p5rdWU5z1xgt-rQG-/exec" data-mode="live">
+  <h1>Your orders</h1>
+
+  <div data-state="ask">
+    <p class="lede">Type the email you used at checkout and we'll send you a link to your orders, with the status and tracking for each one. No account or password needed.</p>
+    <p class="orders-note" data-note role="status" aria-live="polite"></p>
+    <form class="form" data-orders-form novalidate>
+      <div class="field">
+        <label for="o-email">Email</label>
+        <input id="o-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <button class="btn" type="submit">Send my link</button>
+      <p class="form-status" data-status role="status" aria-live="polite"></p>
+    </form>
+    <noscript><p>Looking up your orders needs JavaScript. You can also write to <a href="mailto:info@kawikalopez.com">info@kawikalopez.com</a> and we'll let you know where your order is.</p></noscript>
+  </div>
+
+  <div data-state="sent" hidden>
+    <p class="lede">If you've ordered with that email, a link is on its way. It works for 24 hours.</p>
+    <p class="fine">Don't see it in a few minutes? Check your spam folder, or write to <a href="mailto:info@kawikalopez.com">info@kawikalopez.com</a>.</p>
+    <p class="actions"><button type="button" class="btn btn-quiet" data-again>Use a different email</button></p>
+  </div>
+
+  <div data-state="loading" hidden>
+    <p class="lede" role="status">Getting your orders...</p>
+  </div>
+
+  <div data-state="list" hidden>
+    <p class="lede" data-count></p>
+    <ol class="orders-list" data-list></ol>
+    <p class="fine">This link works for 24 hours from when we sent it. After that, ask for a new one on this page. Questions about an order? Write to <a href="mailto:info@kawikalopez.com">info@kawikalopez.com</a> or reply to your receipt.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="./"><img class="logo logo-stacked" src="assets/img/site/logo.svg?v=57871127" width="2455" height="1183" alt="Kawika Lopez Photography" loading="lazy" decoding="async"></a>
+      <p>Landscape and aerial prints of Hawaiʻi, printed to order here on Oʻahu.</p>
+    </div>
+    <nav aria-label="Footer" class="footer-nav">
+      <h2 class="footer-h">Shop</h2>
+      <ul>
+        <li><a href="store/">All prints</a></li>
+<li><a href="gifts/">Gifts</a></li>        <li><a href="panoramic-prints">Panoramic</a></li>
+        <li><a href="horizontal-prints">Horizontal</a></li>
+        <li><a href="vertical-prints">Vertical</a></li>
+        <li><a href="landscape-1">Landscape</a></li>
+        <li><a href="fine-art">Fine art</a></li>
+<li><a href="orders">Your orders</a></li>      </ul>
+    </nav>
+    <div class="footer-nav">
+      <h2 class="footer-h">Kawika Lopez</h2>
+      <ul>
+        <li><a href="prints">Sizes and pricing</a></li>
+        <li><a href="hawaii-prints/">Places</a></li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="mailto:info@kawikalopez.com">info@kawikalopez.com</a></li>
+        <li><a href="https://www.facebook.com/kawikalopezphotography/" rel="me noopener">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© Kawika Lopez. Every photograph on this site is copyrighted and may not be reproduced without permission. <a href="privacy">Privacy</a> · <a href="terms">Terms</a></p>
+    <p>Kawika Lopez Photography is a Veex Photo LLC business, Honolulu, Hawaiʻi.</p>
+  </div>
+</footer><script src="assets/js/site.js?v=e20f7734" defer></script>
+</body>
+</html>
