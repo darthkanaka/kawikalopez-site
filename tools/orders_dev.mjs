@@ -3,7 +3,7 @@
 //   node tools/orders_dev.mjs            the order lookup on http://localhost:8783/ for the local page
 //   node tools/orders_dev.mjs --check    scenario checks, then exit (non-zero on any failure)
 //
-// Resend is faked: no email ever leaves this machine. The server prints each link email's link
+// Resend is faked, so no email ever leaves this machine. The server prints each link email's link
 // instead, so the page can be tried. Test mode only, with CHECKOUT_TEST_KEY (the checkout's
 // restricted sandbox key) from ~/.claude/credentials/kawikalopez-stripe.env.
 // Build the page against it with KL_ORDERS_ENDPOINT=http://localhost:8783/ (see tools/build.py),
@@ -95,7 +95,7 @@ if (!CHECK) {
   const tokenOf = m => /\?t=([a-f0-9]{64})/.exec(m.text)[1];
   const OK = JSON.stringify({ ok: true });
 
-  // The sandbox's own test orders: kawika@elevatemediahi.com has cart orders; the payment link
+  // The sandbox's own test orders. kawika@elevatemediahi.com has cart orders; the payment link
   // order below was bought as Order.Lookup-Test@Example.com (Stripe keeps the case as typed);
   // jennifer@touchahearthawaii.org has only gift box orders.
   const CART = "kawika@elevatemediahi.com", MIXED = "Order.Lookup-Test@Example.com", GIFT = "jennifer@touchahearthawaii.org";
@@ -109,7 +109,7 @@ if (!CHECK) {
   eq("test subject", m1.subject, "[Test] Your orders at kawikalopez.com");
   eq("link is /orders?t=<token> on the test base, no email in it", /^http:\/\/localhost:8781\/orders\?t=[a-f0-9]{64}$/.test(/http\S+/.exec(m1.text)[0]), true);
   eq("Resend called with the key from Script Properties", mail[0].auth, "Bearer re_fake_for_local_tests");
-  eq("no em dashes or colons in sentences of the email", /—|[a-z]: [a-z]/i.test(m1.text.replace(/https?:\/\/\S+/g, "")), false);
+  eq("no em dashes or colons in sentences of the email", /\u2014|[a-z]: [a-z]/i.test(m1.text.replace(/https?:\/\/\S+/g, "")), false);
   const t1 = tokenOf(m1);
   const stored = Object.entries(props).filter(([k]) => k.startsWith("link_"));
   eq("Script Properties keep a hash, not the token", [stored.length, stored.some(([k, v]) => (k + v).includes(t1))], [1, false]);
@@ -117,11 +117,11 @@ if (!CHECK) {
   eq("record holds the email, mode and a 24 hour expiry", (() => { const r = JSON.parse(stored[0][1]);
     return [r.email, r.mode, Math.round((r.exp - Date.now()) / 3600000)]; })(), [CART, "test", 24]);
 
-  // 2. The same address again within ten minutes: same answer, no email.
+  // 2. The same address again within ten minutes gets the same answer and no email.
   eq("repeat within 10 minutes, same answer", post({ action: "link", mode: "test", email: CART }), OK);
   eq("repeat sends nothing", mail.length, 1);
 
-  // 3. Nobody, and a gift box buyer with no print orders: same answer, no email.
+  // 3. Nobody, and a gift box buyer with no print orders, get the same answer and no email.
   eq("unknown email, same answer", post({ action: "link", mode: "test", email: `nobody-${Date.now()}@example.com` }), OK);
   eq("gift box only buyer, same answer", post({ action: "link", mode: "test", email: GIFT }), OK);
   eq("neither gets an email", mail.length, 1);
@@ -142,7 +142,7 @@ if (!CHECK) {
   eq("a bad token is just expired", JSON.parse(post({ action: "orders", token: "f".repeat(64) })), { error: "expired" });
   eq("a malformed token is just expired", JSON.parse(post({ action: "orders", token: "<script>" })), { error: "expired" });
 
-  // 5. Letter case: Stripe stored Order.Lookup-Test@Example.com; the buyer types it in lowercase.
+  // 5. Letter case. Stripe stored Order.Lookup-Test@Example.com; the buyer types it in lowercase.
   eq("lowercase request for a mixed-case order", post({ action: "link", mode: "test", email: MIXED.toLowerCase() }), OK);
   eq("mixed-case buyer gets a link", [mail.length, mail[1] && mail[1].m.to], [2, [MIXED.toLowerCase()]]);
   const v2 = JSON.parse(post({ action: "orders", token: tokenOf(mail[1].m) }));
@@ -157,7 +157,7 @@ if (!CHECK) {
   eq("status date set", /^\d{4}-\d{2}-\d{2}$/.test(v3.status_date), true);
   const email = tool("shipped", plink.id, "--carrier", "usps", "--tracking", "9370111043900000000000", "--email");
   eq("shipped email has the tracking link and /orders link", [email.includes("tLabels=9370111043900000000000"), email.includes("https://kawikalopez.com/orders")], [true, true]);
-  eq("shipped email has no em dashes", email.includes("—"), false);
+  eq("shipped email has no em dashes", email.includes("\u2014"), false);
   tool("ready-for-pickup", plink.id);
   eq("ready for pickup drops the tracking", (({ label, tracking }) => [label, tracking])(JSON.parse(post({ action: "orders", token: tokenOf(mail[1].m) })).orders[0]), ["Ready for pickup", undefined]);
   tool("received", plink.id);
@@ -171,7 +171,7 @@ if (!CHECK) {
   eq("an expired link is refused", JSON.parse(post({ action: "orders", token: t1 })), { error: "expired" });
   eq("and cleared from Script Properties", k1 in props, false);
 
-  // 8. Hourly caps: still the same answer, no email.
+  // 8. Hourly caps still give the same answer and no email.
   const hour = Math.floor(Date.now() / 3600000);
   cache.set(`ol_links_${hour}`, ["30", Date.now() + 3600e3]);
   // Forget the ten minute limits, so only the caps are in the way.

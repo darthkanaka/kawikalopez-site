@@ -180,7 +180,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     api = Stripe(a.mode)
     if a.mode == "live":
-        print("LIVE mode: these are real orders.", file=sys.stderr)
+        print("LIVE mode. These are real orders.", file=sys.stderr)
 
     if a.cmd == "list":
         found, after = [], ""

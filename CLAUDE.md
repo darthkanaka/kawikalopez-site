@@ -31,6 +31,7 @@ Read `README.md` first (layout, data files, commands). The project hub with deci
 |---|---|
 | Checkout on | `data/payment-links-test.json` (staging) and `data/payment-links-live.json` (production) from `tools/stripe_catalog.py`, then `features.checkout: true` in `data/site.yml` |
 | Cart on | deploy `gas/checkout.gs`, put its `/exec` URL in `data/site.yml` as `checkout.endpoint`; `node tools/test_shipping.mjs` after any change to shipping |
+| Order lookup on | deploy `gas/orders.gs`, put its `/exec` URL in `data/site.yml` as `orders.endpoint`, and set `privacy_updated` to that day |
 | Contact form endpoint | `contact.endpoint` in `data/site.yml` |
 | Shipping amounts | `data/shipping.yml` (`rates_confirmed: true` once Kawika supplies them) |
 | Room scenes | `data/scenes.json`, images through `tools/scenes.py` |

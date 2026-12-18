@@ -26,7 +26,7 @@
  *        newest first, or {"error": "expired"} when the link is unknown or past its 24 hours.
  *        Never a street address, phone number or email.
  *
- * Links carry no personal data: https://kawikalopez.com/orders?t=<random token>. Script
+ * Links carry no personal data. They look like https://kawikalopez.com/orders?t=<random token>. Script
  * Properties keep only a keyed hash of the token (link_<hash>) with the email, mode and expiry,
  * and every request clears out the expired ones. LINK_SECRET, the hash key, makes itself on the
  * first request. Stripe matches emails exactly, letter case included, and keeps them as the buyer
@@ -41,7 +41,7 @@
  *        STRIPE_LIVE_KEY   CHECKOUT_LIVE_KEY from ~/.claude/credentials/kawikalopez-stripe.env
  *        STRIPE_TEST_KEY   CHECKOUT_TEST_KEY from the same file
  *        RESEND_API_KEY    RESEND_API_KEY from ~/.claude/credentials/resend-kawikalopez.env
- *      (the checkout's restricted keys: Checkout Sessions write covers reading sessions and their
+ *      (the checkout's restricted keys. Checkout Sessions write covers reading sessions and their
  *      line items, and Customers write covers the customer search)
  *      Optional: BASE_TEST, the site address test links point to (default http://localhost:8781/).
  *   4. Deploy > New deployment > type Web app. Execute as: Me. Who has access: Anyone.
@@ -139,7 +139,7 @@ function link_(req) {
   return { ok: true };
 }
 
-/* A link was opened: the orders for its email, newest first. */
+/* A link was opened. Returns the orders for its email, newest first. */
 function orders_(req) {
   var token = String(req.token || "");
   if (!/^[a-f0-9]{64}$/.test(token)) return { error: "expired" };
@@ -152,7 +152,7 @@ function orders_(req) {
   return { orders: find_(env.key, rec.email, rec.typed || rec.email).map(function (s) { return order_(env.key, s); }) };
 }
 
-/* Paid print orders for an email: every Checkout Session under any spelling of it, except gift boxes. */
+/* Paid print orders for an email, meaning every Checkout Session under any spelling of it except gift boxes. */
 function find_(key, email, typed) {
   var spellings = [email];
   if (typed && spellings.indexOf(typed) < 0) spellings.push(typed);
